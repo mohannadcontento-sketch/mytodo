@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+
+    <link rel="stylesheet" href="{{url_for('static', filename='style.css')}}" />
+    <link
+      rel="stylesheet"
+      href="{{url_for('static', filename='all.min.css')}}"
+    />
+    <link
+      rel="manifest"
+      href="{{url_for('static', filename='manifest.json')}}"
+      meta name = "theme-color"
+      content = "#212121"
+    />
+    <link
+      rel="icon" type="image/png"
+      href="{{url_for('static', filename='icons/list_13769824.png')}}"
+    />
+    <meta name="viewport" content="width=[device-width], initial-scale=1.0" />
+    <title>To Do List</title>
+  </head>
+  <body>
+    <div class="containers">
+      <div class="loader">
+        <!-- From Uiverse.io by terenceodonoghue -->
+        <div class="container">
+          <span></span>
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+      </div>
+
+      <div id="main-c" style="display: block">
+        <div class="head">
+          <button type="button" id="new-acount" style="display: none">
+            انشاء حساب جديد
+          </button>
+          <div class="div1">
+            <button type="button" class="tooltip" id="login-out">
+              <i class="fa-solid fa-right-from-bracket"></i
+              ><span class="tooltiptext"> logout </span>
+            </button>
+            <button
+              onclick="adduser()"
+              type="button"
+              class="tooltip"
+              id="user-btn"
+            >
+              <i class="fa-solid fa-user"></i>
+              <span class="tooltiptext">user</span>
+            </button>
+            <button
+              type="button"
+              class="tooltip"
+              id="admin-btn"
+              style="display: none"
+            >
+              <i class="fa-solid fa-screwdriver-wrench"></i>
+              <span class="tooltiptext"> admin </span>
+            </button>
+          </div>
+
+          <!-- البحث  -->
+          <div class="group">
+            <svg
+              class="icon"
+              width="17"
+              height="16"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              role="img"
+              aria-labelledby="search"
+            >
+              <path
+                d="M7.667 12.667A5.333 5.333 0 107.667 2a5.333 5.333 0 000 10.667zM14.334 14l-2.9-2.9"
+                stroke="currentColor"
+                stroke-width="1.333"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              ></path>
+            </svg>
+            <input
+              id="in-sr"
+              oninput="filetask()"
+              placeholder="Search"
+              type="search"
+              class="input"
+            />
+          </div>
+        </div>
+        <div class="gap"></div>
+        <h1>to do list</h1>
+
+        <!-- عناصر قيمه المهام  -->
+
+        <ul id="task-list"></ul>
+        <!-- اضافه مهام -->
+        <form
+          class="input-group"
+          id="form_task"
+          method="post"
+          style="display: none"
+        >
+          <input
+            id="task_input"
+            placeholder="Enter new item here"
+            type="text"
+            id="input-field"
+          />
+          <button class="submit-button"><span>ADD</span></button>
+        </form>
+
+        <!-- زر الحذف-->
+        <div class="div2" id="btn">
+          <button class="tooltip" id="deletebtn">
+            <i class="fa-regular fa-trash-can" style="color: #ffffff"></i>
+            <span class="tooltiptext">remove</span>
+          </button>
+          <button class="tooltip" onclick="addbtn()" id="addbtn">
+            <i class="fa-solid fa-plus" style="color: #ffffff"></i>
+            <span class="tooltiptext">Add task</span>
+          </button>
+          <!-- </button> -->
+        </div>
+      </div>
+      <!-- تسجيل مستخدم جديد -->
+      <div id="reg-c" style="display: none">
+        <form method="post" id="form-reg" class="form">
+          <span class="input-span">
+            <label for="username" class="label">Username</label>
+
+            <input type="text" name="username" id="username" />
+
+            <label for="username" class="label">Email</label>
+            <input type="email" name="email" id="email" />
+            <label for="username" class="label">Password</label>
+            <input type="password" name="password" id="password" />
+
+            <input
+              class="submit"
+              type="submit"
+              id="btn-reg"
+              value="creat acount"
+            />
+            <span class="span"
+              >Do you have an account?
+              <button
+                class="a"
+                onclick="show_login()"
+                type="button"
+                id="login-acount"
+              >
+                login
+              </button></span
+            >
+          </span>
+        </form>
+      </div>
+      <!-- تسجيل الدخول -->
+      <div id="login-c" style="display: none">
+        <form id="login-form" method="post" class="form">
+          <span class="input-span">
+            <label for="email" class="label">Email&Username</label>
+            <input id="login-user&email" type="text" name="email" id="email"
+          /></span>
+          <span class="input-span">
+            <label for="password" class="label">Password</label>
+            <input
+              type="password"
+              name="password"
+              id="login-password"
+              id="password"
+          /></span>
+          <input class="submit" type="submit" value="Log in" />
+          <span class="span"
+            >Don't have an account?
+            <button
+              class="a"
+              onclick="show_reg()"
+              type="button"
+              id="new-acount"
+            >
+              New acount
+            </button></span
+          >
+        </form>
+      </div>
+      <div id="admin-page" style="display: none">
+        <ul id="users-list"></ul>
+        <div id="btn-admin">
+          <button type="button" id="add-admin">admin</button>
+          <button type="button" id="add-user">user</button>
+          <button type="button" id="delete-user">delete</button>
+        </div>
+        <button type="button" id="home-page">home page</button>
+      </div>
+      <div id="user_page"></div>
+    </div>
+    <script src="{{url_for('static', filename='script.js')}}"></script>
+    <script src="{{url_for('static', filename='all.min.js')}}"></script>
+  </body>
+</html>

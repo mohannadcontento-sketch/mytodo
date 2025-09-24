@@ -1,0 +1,19 @@
+
+{
+"name":"To Do List",
+"short_name": "ToDo",
+"start_url":"/",
+"display":"standalone",
+"background_color":"#212121",
+"theme_color":"#000",
+"icons":[
+    {
+        "src":"/static/icons/list_13769824.png",
+        "sizes":"512x512",
+        "type":"image/png"
+    }
+    
+]
+
+
+}
